@@ -61,13 +61,13 @@ var RenewCmd = &cobra.Command{
 		defer l.Release(lockgate.LockHandle{UUID: uuid, LockName: lockName})
 		select {
 		case <-cmd.Context().Done():
-			fmt.Fprintf(os.Stderr, cmd.Context().Err().Error())
+			fmt.Fprint(os.Stderr, cmd.Context().Err().Error())
 			return
 		case <-done:
-			fmt.Fprintf(os.Stderr, "done channel closed\n")
+			fmt.Fprint(os.Stderr, "done channel closed\n")
 			os.Exit(1)
 		}
-		fmt.Fprintf(os.Stderr, "returning from Run\n")
+		fmt.Fprint(os.Stderr, "returning from Run\n")
 	},
 }
 
